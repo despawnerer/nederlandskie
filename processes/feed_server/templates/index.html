@@ -75,12 +75,18 @@
 
     <ul class="stuff-list">
         <li>
-            <span class="stuff-number">{{ total_posts }}</span> posts indexed
+            <span class="stuff-number">{{ total_posts }}</span> posts in the
+            index
         </li>
         <li>
             <span class="stuff-number">{{ nl_profiles }}</span> profiles
             classified as living in the Netherlands
         </li>
+        {% if let Some(date) = earliest_post_date %}
+        <li>Earliest post: <span class="stuff-number">{{ date }}</span></li>
+        {% endif %} {% if let Some(date) = latest_post_date %}
+        <li>Latest post: <span class="stuff-number">{{ date }}</span></li>
+        {% endif %}
     </ul>
 
     <h2>Links</h2>
@@ -89,13 +95,20 @@
         <li>
             <a
                 href="https://bsky.app/profile/did:plc:376mcc6k4s5p7qbtyjrgph5k/feed/nederlandskie"
-                >View on Bluesky</a
+                >Live feed on Bluesky</a
             >
         </li>
         <li>
             <a href="https://github.com/despawnerer/nederlandskie"
-                >View on GitHub</a
+                >Source code on GitHub</a
             >
+        </li>
+        <li>
+            <a
+                href="https://plansfortheday.grafana.net/public-dashboards/ff6e0e2a331e489299e2dcf384244365"
+            >
+                Monitoring dashboard
+            </a>
         </li>
     </ul>
 </div>

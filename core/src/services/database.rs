@@ -234,6 +234,15 @@ impl Database {
         .await?)
     }
 
+    pub async fn fetch_post_date_range(
+        &self,
+    ) -> Result<(Option<DateTime<Utc>>, Option<DateTime<Utc>>)> {
+        let row = query("SELECT MIN(created_at), MAX(created_at) FROM Post")
+            .fetch_one(&self.connection_pool)
+            .await?;
+        Ok((row.get(0), row.get(1)))
+    }
+
     pub async fn count_posts(&self) -> Result<i64> {
         Ok(query(&select("COUNT(*)").from("Post").to_string())
             .map(|r: PgRow| r.get(0))
