@@ -2820,15 +2820,12 @@ dependencies = [
  "http",
  "ipld-core",
  "log",
- "once_cell",
  "reqwest 0.13.3",
  "rs-car",
  "scooby",
  "serde",
  "serde_ipld_dagcbor",
- "serde_json",
  "sqlx",
- "tokio",
  "tokio-stream",
  "tokio-tungstenite",
 ]
@@ -2841,22 +2838,15 @@ dependencies = [
  "askama",
  "async-trait",
  "atrium-api",
- "atrium-xrpc",
- "atrium-xrpc-client",
  "axum",
  "axum-prometheus",
  "chrono",
- "clap",
- "dotenv",
  "env_logger",
  "http",
- "ipld-core",
  "log",
  "nederlandskie-core",
  "serde",
  "tokio",
- "tokio-stream",
- "tokio-tungstenite",
 ]
 
 [[package]]
@@ -2864,7 +2854,6 @@ name = "nederlandskie-janitor"
 version = "0.0.0"
 dependencies = [
  "anyhow",
- "async-trait",
  "chrono",
  "env_logger",
  "log",
