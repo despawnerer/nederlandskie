@@ -2,7 +2,7 @@ use std::env;
 
 use anyhow::{Context, Result, anyhow, bail};
 use clap::Parser;
-use dotenv::dotenv;
+use dotenvy::dotenv;
 
 use nederlandskie_core::services::{Bluesky, Database};
 

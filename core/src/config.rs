@@ -1,6 +1,6 @@
 use anyhow::Result;
 use atrium_api::types::string::Did;
-use dotenv::dotenv;
+use dotenvy::dotenv;
 use std::env;
 
 pub struct Config {

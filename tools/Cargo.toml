@@ -9,5 +9,5 @@ nederlandskie-core.workspace = true
 
 anyhow.workspace = true
 clap.workspace = true
-dotenv.workspace = true
+dotenvy.workspace = true
 tokio.workspace = true

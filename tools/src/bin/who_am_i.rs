@@ -1,7 +1,7 @@
 use std::env;
 
 use anyhow::{Context, Result};
-use dotenv::dotenv;
+use dotenvy::dotenv;
 
 use nederlandskie_core::services::Bluesky;
 
