@@ -464,6 +464,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cbor4ii"
+version = "1.2.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bdf8ceac45b2b267e889b7210129e47d3b82f3020877f24473ea0fc055488ffa"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "cc"
 version = "1.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2816,7 +2825,7 @@ dependencies = [
  "rs-car",
  "scooby",
  "serde",
- "serde_ipld_dagcbor",
+ "serde_ipld_dagcbor 0.7.1",
  "sqlx",
  "tokio-stream",
  "tokio-tungstenite",
@@ -3410,7 +3419,7 @@ dependencies = [
  "blake2b_simd",
  "futures",
  "ipld-core",
- "serde_ipld_dagcbor",
+ "serde_ipld_dagcbor 0.6.4",
  "sha2 0.10.9",
 ]
 
@@ -3661,7 +3670,19 @@ version = "0.6.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "46182f4f08349a02b45c998ba3215d3f9de826246ba02bb9dddfe9a2a2100778"
 dependencies = [
- "cbor4ii",
+ "cbor4ii 0.2.14",
+ "ipld-core",
+ "scopeguard",
+ "serde",
+]
+
+[[package]]
+name = "serde_ipld_dagcbor"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d8ca15d03d7af393332209315c6962e9ee2944a00692686ebb17dc0c77745c3c"
+dependencies = [
+ "cbor4ii 1.2.5",
  "ipld-core",
  "scopeguard",
  "serde",

@@ -111,8 +111,8 @@ mod tests {
 
     #[test]
     fn deserialize_message_frame_header() {
-        // {"op": 1, "t": "#commit"}
-        let data = serialized_data("a2626f700161746723636f6d6d6974");
+        // {"t": "#commit", "op": 1}
+        let data = serialized_data("a261746723636f6d6d6974626f7001");
         let ipld = serde_ipld_dagcbor::from_slice::<Ipld>(&data).expect("failed to deserialize");
         let result = FrameHeader::try_from(ipld);
         assert_eq!(
@@ -133,8 +133,8 @@ mod tests {
     #[test]
     fn deserialize_invalid_frame_header() {
         {
-            // {"op": 2, "t": "#commit"}
-            let data = serialized_data("a2626f700261746723636f6d6d6974");
+            // {"t": "#commit", "op": 2}
+            let data = serialized_data("a261746723636f6d6d6974626f7002");
             let ipld =
                 serde_ipld_dagcbor::from_slice::<Ipld>(&data).expect("failed to deserialize");
             let result = FrameHeader::try_from(ipld);
