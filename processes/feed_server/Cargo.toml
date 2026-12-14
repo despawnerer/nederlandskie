@@ -5,16 +5,17 @@ publish = false
 edition = "2024"
 
 [dependencies]
-nederlandskie-core = { path = "../../core" }
-anyhow = "1.0.102"
-async-trait = "0.1.89"
-atrium-api = "0.25.8"
-axum = "0.8.9"
-axum-prometheus = "0.10"
-chrono = "0.4.44"
-env_logger = "0.11.10"
-http = "1.4.0"
-log = "0.4.29"
-askama = "0.16"
-serde = "1.0.228"
-tokio = { version = "1.52.1", features = ["full"] }
+nederlandskie-core.workspace = true
+
+anyhow.workspace = true
+askama.workspace = true
+async-trait.workspace = true
+atrium-api.workspace = true
+axum.workspace = true
+axum-prometheus.workspace = true
+chrono.workspace = true
+env_logger.workspace = true
+http.workspace = true
+log.workspace = true
+serde.workspace = true
+tokio.workspace = true

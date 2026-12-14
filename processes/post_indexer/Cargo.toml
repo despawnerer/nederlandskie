@@ -5,13 +5,14 @@ publish = false
 edition = "2021"
 
 [dependencies]
-nederlandskie-core = { path = "../../core" }
-anyhow = "1.0.102"
-chrono = "0.4.44"
-async-trait = "0.1.89"
-env_logger = "0.11.10"
-lingua = "1.8.0"
-log = "0.4.29"
-metrics = "0.24.5"
-metrics-exporter-prometheus = "0.18.2"
-tokio = { version = "1.52.1", features = ["full"] }
+nederlandskie-core.workspace = true
+
+anyhow.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+env_logger.workspace = true
+lingua.workspace = true
+log.workspace = true
+metrics.workspace = true
+metrics-exporter-prometheus.workspace = true
+tokio.workspace = true
