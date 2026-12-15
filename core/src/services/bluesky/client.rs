@@ -216,13 +216,19 @@ fn is_record_not_found_error(
     )
 }
 
-fn is_unable_to_resolve_handle_error<T>(error: &atrium_xrpc::error::Error<T>) -> bool
-where
-    T: Debug,
-{
+fn is_unable_to_resolve_handle_error(
+    error: &atrium_xrpc::error::Error<atrium_api::com::atproto::identity::resolve_handle::Error>,
+) -> bool {
+    use atrium_api::com::atproto::identity::resolve_handle::Error as ResolveHandleError;
     use atrium_xrpc::error::{Error, ErrorResponseBody, XrpcError, XrpcErrorKind};
 
-    matches!(error,
+    matches!(
+        error,
+        Error::XrpcResponse(XrpcError {
+            error: Some(XrpcErrorKind::Custom(ResolveHandleError::HandleNotFound(_))),
+            ..
+        })
+    ) || matches!(error,
         Error::XrpcResponse(XrpcError {
             status,
             error:
