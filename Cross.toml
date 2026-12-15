@@ -2,10 +2,12 @@
 default-target = "x86_64-unknown-linux-gnu"
 
 [target.x86_64-unknown-linux-gnu]
+# Pinned so the build environment (and thus the libssl/glibc versions the
+# binaries link against) only changes on purpose. This is Ubuntu 24.04, and
+# the runtime image in the deploy repo needs to match it.
+image = "ghcr.io/cross-rs/x86_64-unknown-linux-gnu:main@sha256:e0acf9bb89968927df61d63419d9ca7ab4c1d1a2a4e8c2902f5b425edfdff743"
 pre-build = [
     "dpkg --add-architecture $CROSS_DEB_ARCH",
     "apt-get update",
     "apt-get install --assume-yes libssl-dev:$CROSS_DEB_ARCH",
-    "apt-get install --assume-yes gcc-10:$CROSS_DEB_ARCH",
-    "update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 60"
 ]
