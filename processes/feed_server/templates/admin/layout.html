@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Nederlandskie admin{% endblock %}
+
+{% block content %}
+    <h1>Nederlandskie admin</h1>
+
+    <nav>
+        <a href="/admin">Dashboard</a> ·
+        <a href="/admin/profiles">Profiles</a> ·
+        <a href="/">Public site</a>
+    </nav>
+
+    {% block admin_content %}{% endblock %}
+{% endblock %}

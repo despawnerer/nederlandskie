@@ -10,6 +10,9 @@ pub struct Config {
     pub publisher_did: Did,
     pub feed_generator_hostname: String,
     pub metrics_enabled: bool,
+    /// Username and password for the admin interface. When either is unset,
+    /// the admin interface is disabled entirely.
+    pub admin_credentials: Option<(String, String)>,
 }
 
 impl Config {
@@ -29,6 +32,17 @@ impl Config {
             metrics_enabled: env::var("METRICS_ENABLED")
                 .map(|v| v != "false")
                 .unwrap_or(true),
+            admin_credentials: match (
+                non_empty_var("ADMIN_USERNAME"),
+                non_empty_var("ADMIN_PASSWORD"),
+            ) {
+                (Some(username), Some(password)) => Some((username, password)),
+                _ => None,
+            },
         })
     }
+}
+
+fn non_empty_var(key: &str) -> Option<String> {
+    env::var(key).ok().filter(|v| !v.is_empty())
 }

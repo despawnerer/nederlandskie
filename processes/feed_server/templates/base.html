@@ -1,0 +1,104 @@
+<!doctype html>
+<title>{% block title %}Nederlandskie{% endblock %}</title>
+<meta charset="utf-8" />
+<meta
+    name="viewport"
+    content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes"
+/>
+<style>
+    body {
+        font-family: Helvetica, Arial, sans-serif;
+        padding: 0;
+        margin: 30px;
+        font-size: 16px;
+        line-height: 1.5;
+        background: white;
+        color: #222;
+    }
+
+    a {
+        color: blue;
+        text-decoration: underline;
+    }
+
+    #container {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        font-size: 36px;
+        font-weight: bold;
+        margin: 30px 0 20px;
+    }
+
+    h2 {
+        font-size: 24px;
+        font-weight: bold;
+        margin: 30px 0 20px;
+    }
+
+    p {
+        margin: 20px 0;
+    }
+
+    .stuff-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .stuff-list > li {
+        margin: 10px 0;
+    }
+
+    .stuff-number {
+        font-weight: bold;
+    }
+
+    footer {
+        margin: 30px 0 0 0;
+        font-size: 13px;
+        color: gray;
+    }
+
+    form {
+        margin: 20px 0;
+    }
+
+    input[type="text"] {
+        font: inherit;
+        padding: 4px 8px;
+        border: 1px solid #999;
+    }
+
+    input.country-input {
+        width: 3em;
+        text-transform: lowercase;
+    }
+
+    button {
+        font: inherit;
+        padding: 4px 12px;
+    }
+
+    nav {
+        margin: 0 0 20px;
+    }
+
+    .notice {
+        color: green;
+    }
+
+    .error {
+        color: #c00;
+    }
+
+    .muted {
+        color: gray;
+    }
+</style>
+
+<div id="container">
+    {% block content %}{% endblock %}
+</div>

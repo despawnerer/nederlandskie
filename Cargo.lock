@@ -2832,6 +2832,7 @@ dependencies = [
  "atrium-api",
  "axum",
  "axum-prometheus",
+ "base64 0.22.1",
  "chrono",
  "env_logger",
  "http",

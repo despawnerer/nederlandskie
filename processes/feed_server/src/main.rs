@@ -7,7 +7,7 @@ use env_logger::Env;
 use log::info;
 
 use nederlandskie_core::config::Config;
-use nederlandskie_core::services::Database;
+use nederlandskie_core::services::{Bluesky, Database};
 use nederlandskie_feed_server::{FeedServer, feeds::initialize_all_feeds};
 
 #[tokio::main]
@@ -26,7 +26,9 @@ async fn main() -> Result<()> {
 
     let feeds = Arc::new(initialize_all_feeds());
 
-    let feed_server = FeedServer::new(database.clone(), config.clone(), feeds.clone());
+    let bluesky = Arc::new(Bluesky::unauthenticated());
+
+    let feed_server = FeedServer::new(database, config, feeds, bluesky);
 
     info!("Starting Feed Server");
 

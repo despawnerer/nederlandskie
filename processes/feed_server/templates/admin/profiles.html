@@ -1,0 +1,76 @@
+{% extends "admin/layout.html" %}
+
+{% block admin_content %}
+    <h2>Profiles</h2>
+
+    <form method="get" action="/admin/profiles">
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="handle or DID"
+            size="40"
+            autofocus
+        />
+        <button type="submit">Search</button>
+    </form>
+
+    {% if let Some(notice) = notice %}
+    <p class="notice">{{ notice }}</p>
+    {% endif %}
+
+    {% if let Some(error) = error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if let Some(profile) = profile %}
+    <ul class="stuff-list">
+        <li>
+            DID:
+            <a href="https://bsky.app/profile/{{ profile.did }}">{{ profile.did }}</a>
+        </li>
+        {% if let Some(name) = profile.display_name %}
+        <li>Name: <span class="stuff-number">{{ name }}</span></li>
+        {% endif %}
+        {% if let Some(description) = profile.description %}
+        <li>Bio: {{ description }}</li>
+        {% endif %}
+        {% if profile.in_database %}
+        {% if let Some(date) = profile.first_seen_at %}
+        <li>First seen: {{ date }}</li>
+        {% endif %}
+        <li>
+            Country:
+            {% if let Some(country) = profile.country %}
+            <span class="stuff-number">{{ country }}</span>
+            {% else %}
+            <span class="muted">none</span>
+            {% endif %}
+            {% if !profile.has_been_processed %}
+            <span class="muted">(not classified yet)</span>
+            {% endif %}
+        </li>
+        {% else %}
+        <li class="muted">Not in the database yet</li>
+        {% endif %}
+    </ul>
+
+    <form method="post" action="/admin/profiles/country">
+        <input type="hidden" name="did" value="{{ profile.did }}" />
+        <label>
+            Set country to
+            <input
+                type="text"
+                name="country"
+                class="country-input"
+                value="{% if let Some(country) = profile.country %}{{ country }}{% endif %}"
+                maxlength="2"
+                pattern="[A-Za-z]{2}"
+                title="Two-letter country code"
+                required
+            />
+        </label>
+        <button type="submit">Save</button>
+    </form>
+    {% endif %}
+{% endblock %}

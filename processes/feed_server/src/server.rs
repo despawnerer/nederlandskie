@@ -7,8 +7,9 @@ use axum_prometheus::{EndpointLabel, PrometheusMetricLayerBuilder};
 use log::info;
 
 use nederlandskie_core::config::Config;
-use nederlandskie_core::services::Database;
+use nederlandskie_core::services::{Bluesky, Database};
 
+use super::admin;
 use super::endpoints::{describe_feed_generator, did_json, get_feed_skeleton, root};
 use super::feeds::Feeds;
 use super::state::FeedServerState;
@@ -17,19 +18,33 @@ pub struct FeedServer {
     database: Arc<Database>,
     config: Arc<Config>,
     feeds: Arc<Feeds>,
+    bluesky: Arc<Bluesky>,
 }
 
 impl FeedServer {
-    pub fn new(database: Arc<Database>, config: Arc<Config>, feeds: Arc<Feeds>) -> Self {
+    pub fn new(
+        database: Arc<Database>,
+        config: Arc<Config>,
+        feeds: Arc<Feeds>,
+        bluesky: Arc<Bluesky>,
+    ) -> Self {
         Self {
             database,
             config,
             feeds,
+            bluesky,
         }
     }
 
     pub async fn serve(self) -> Result<()> {
-        let mut app = Router::new()
+        let state = FeedServerState {
+            database: self.database,
+            config: self.config.clone(),
+            feeds: self.feeds,
+            bluesky: self.bluesky,
+        };
+
+        let mut router = Router::new()
             .route("/", get(root))
             .route("/.well-known/did.json", get(did_json))
             .route(
@@ -39,12 +54,18 @@ impl FeedServer {
             .route(
                 "/xrpc/app.bsky.feed.getFeedSkeleton",
                 get(get_feed_skeleton),
-            )
-            .with_state(FeedServerState {
-                database: self.database,
-                config: self.config.clone(),
-                feeds: self.feeds,
-            });
+            );
+
+        if self.config.admin_credentials.is_some() {
+            info!("Admin interface is enabled at /admin");
+            router = router.nest("/admin", admin::router(state.clone()));
+        } else {
+            info!(
+                "Admin interface is disabled, set ADMIN_USERNAME and ADMIN_PASSWORD to enable it"
+            );
+        }
+
+        let mut app = router.with_state(state);
 
         if self.config.metrics_enabled {
             let (prometheus_layer, metrics_handle) = PrometheusMetricLayerBuilder::new()

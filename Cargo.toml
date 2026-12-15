@@ -25,6 +25,7 @@ atrium-xrpc = "0.12.4"
 atrium-xrpc-client = "0.5.15"
 axum = "0.8.9"
 axum-prometheus = "0.11"
+base64 = "0.22.1"
 chrono = "0.4.46"
 clap = { version = "4.6.10", features = ["derive"] }
 dotenvy = "0.15.7"

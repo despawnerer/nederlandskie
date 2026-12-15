@@ -14,6 +14,13 @@ pub struct Post {
     pub uri: String,
 }
 
+pub struct Profile {
+    pub did: String,
+    pub first_seen_at: Option<DateTime<Utc>>,
+    pub has_been_processed: bool,
+    pub likely_country_of_living: Option<String>,
+}
+
 pub struct Database {
     connection_pool: PgPool,
 }
@@ -137,6 +144,33 @@ impl Database {
         .execute(&self.connection_pool)
         .await
         .map(|result| result.rows_affected() > 0)?)
+    }
+
+    pub async fn fetch_profile(&self, did: &str) -> Result<Option<Profile>> {
+        let mut params = Parameters::new();
+
+        Ok(query(AssertSqlSafe(
+            select((
+                "did",
+                "first_seen_at",
+                "has_been_processed",
+                "likely_country_of_living",
+            ))
+            .from("Profile")
+            .where_(format!("did = {}", params.next()))
+            .to_string(),
+        ))
+        .bind(did)
+        .map(|r: PgRow| Profile {
+            did: r.get("did"),
+            first_seen_at: r.get("first_seen_at"),
+            has_been_processed: r
+                .get::<Option<bool>, _>("has_been_processed")
+                .unwrap_or(false),
+            likely_country_of_living: r.get("likely_country_of_living"),
+        })
+        .fetch_optional(&self.connection_pool)
+        .await?)
     }
 
     pub async fn fetch_unprocessed_profile_dids(&self) -> Result<Vec<String>> {

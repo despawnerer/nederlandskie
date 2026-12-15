@@ -24,6 +24,7 @@ Published on Bluesky at https://bsky.app/profile/did:plc:376mcc6k4s5p7qbtyjrgph5
    - `DATABASE_URL` for PostgreSQL credentials
    - `FEED_GENERATOR_HOSTNAME` to the hostname of where you intend to host the feed
    - `METRICS_ENABLED` to `false` if you wish to not collect telemetry for some reason
+   - `ADMIN_USERNAME` and `ADMIN_PASSWORD` to enable the admin interface at `/admin`, protected by HTTP basic auth with these credentials
 
 2. Determine your own DID and put it in `PUBLISHER_DID` env variable in `.env`:
 
