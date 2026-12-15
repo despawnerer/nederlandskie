@@ -13,8 +13,8 @@ use indexers::Indexers;
 use chrono::Utc;
 
 use nederlandskie_core::config::Config;
-use nederlandskie_core::services::bluesky::{Bluesky, CommitDetails, CommitProcessor, Operation};
 use nederlandskie_core::services::Database;
+use nederlandskie_core::services::bluesky::{Bluesky, CommitDetails, CommitProcessor, Operation};
 
 pub struct PostIndexer {
     database: Arc<Database>,

@@ -11,7 +11,7 @@ use metrics_exporter_prometheus::PrometheusBuilder;
 use nederlandskie_core::config::Config;
 use nederlandskie_core::services::{Bluesky, Database};
 
-use nederlandskie_post_indexer::{indexers::initialize_all_indexers, PostIndexer};
+use nederlandskie_post_indexer::{PostIndexer, indexers::initialize_all_indexers};
 
 #[tokio::main]
 async fn main() -> Result<()> {

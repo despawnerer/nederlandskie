@@ -15,7 +15,7 @@ pub use self::nederlandskie::NederlandskieIndexer;
 #[async_trait]
 pub trait Indexer {
     async fn should_index_post(&self, author_did: &str, post: &bluesky::PostRecord)
-        -> Result<bool>;
+    -> Result<bool>;
 }
 
 pub fn initialize_all_indexers(
